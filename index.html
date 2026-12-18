@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Chinmoy Deka — Electronics & Communication Engineering student specialising in Embedded Systems, IoT, Arduino and C++." />
+    <link rel="icon" href="data:," />
+    <title>Chinmoy Deka — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #060d0b;
+        --bg-soft: #0a1512;
+        --surface: rgba(17, 32, 27, 0.72);
+        --surface-2: rgba(28, 48, 41, 0.65);
+        --ink: #ecf6f1;
+        --ink-2: #b7cec4;
+        --ink-3: #7f9a8f;
+        --line: rgba(110, 190, 165, 0.16);
+        --accent: #2fd6a8;
+        --accent-strong: #5fe3c0;
+        --accent-soft: rgba(47, 214, 168, 0.13);
+        --amber: #e8b45a;
+        --amber-soft: rgba(232, 180, 90, 0.13);
+        --hero-bg: #050c0a;
+        --hero-ink: #eef7f3;
+        --hero-ink-2: #a9c8bd;
+        --hero-line: rgba(148, 210, 190, 0.2);
+        --signal: #2fd6a8;
+        --cyan: #38d6e8;
+        --shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.7);
+        --radius: 20px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16.5px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Sora", "Manrope", system-ui, sans-serif; line-height: 1.15; margin: 0; }
+      p { margin: 0; }
+      a { color: var(--accent-strong); }
+      .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+      /* ---------- Nav ---------- */
+      .nav {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 86%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner { display: flex; align-items: center; gap: 18px; min-height: 60px; }
+      .nav-name {
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: 1.02rem;
+        color: var(--ink); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap;
+        display: inline-flex; align-items: center; gap: 9px; padding: 8px 0;
+      }
+      .nav-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px var(--accent-soft); flex: none; }
+      .nav-links { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a {
+        color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 0.92rem;
+        padding: 9px 12px; border-radius: 999px; white-space: nowrap;
+      }
+      .nav-links a:hover { color: var(--ink); background: var(--surface-2); }
+      .nav-links a.active { color: var(--accent-strong); background: var(--accent-soft); }
+      .nav-cta {
+        margin-left: 6px; flex: none;
+        background: var(--accent); color: #fff; text-decoration: none;
+        font-weight: 700; font-size: 0.92rem; padding: 10px 18px; border-radius: 999px;
+      }
+      @media (prefers-color-scheme: dark) { .nav-cta { color: #06231b; } }
+      .nav-cta:hover { background: var(--accent-strong); }
+      .nav-burger {
+        display: none; margin-left: auto; width: 44px; height: 44px; flex: none;
+        align-items: center; justify-content: center;
+        background: var(--surface-2); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 12px; cursor: pointer;
+      }
+      @media (max-width: 760px) {
+        .nav-burger { display: inline-flex; }
+        .nav-cta { margin-left: 10px; padding: 10px 16px; }
+        .nav-links {
+          display: none; position: absolute; top: calc(100% + 8px); left: 14px; right: 14px;
+          flex-direction: column; gap: 2px; margin: 0; padding: 10px;
+          background: rgba(10, 21, 18, 0.97); border: 1px solid var(--line);
+          border-radius: 16px; box-shadow: var(--shadow); overflow: visible;
+        }
+        .nav-links.open { display: flex; }
+        .nav-links a { padding: 13px 14px; font-size: 1rem; border-radius: 10px; }
+        .nav-inner { position: relative; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero { position: relative; background: var(--hero-bg); color: var(--hero-ink); overflow: hidden; }
+      .hero-traces { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; pointer-events: none; }
+      .hero-inner { position: relative; padding-top: 74px; }
+      .hero-status {
+        display: inline-flex; align-items: center; gap: 9px;
+        font-family: "JetBrains Mono", monospace; font-size: 0.8rem; letter-spacing: 0.04em;
+        color: var(--hero-ink-2); border: 1px solid var(--hero-line);
+        padding: 7px 14px; border-radius: 999px;
+      }
+      .hero-status .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); animation: pulse 2.2s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(47, 214, 168, 0.45); } 50% { box-shadow: 0 0 0 7px rgba(47, 214, 168, 0); } }
+      .hero h1 {
+        font-size: clamp(2.7rem, 8.5vw, 5.2rem); font-weight: 800; letter-spacing: -0.03em;
+        margin-top: 26px;
+      }
+      .hero h1 .thin { color: var(--signal); }
+      .hero-role {
+        margin-top: 18px; font-size: clamp(1.05rem, 2.6vw, 1.35rem); font-weight: 600;
+        color: var(--hero-ink); max-width: 44ch;
+      }
+      .hero-role .sep { color: var(--signal); padding: 0 2px; }
+      .hero-lede { margin-top: 16px; color: var(--hero-ink-2); max-width: 62ch; font-size: 1.02rem; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        font-weight: 700; font-size: 0.98rem; text-decoration: none;
+        padding: 13px 24px; border-radius: 999px; min-height: 48px;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-solid { background: var(--signal); color: #06231b; }
+      .btn-solid:hover { background: #5fe3c0; }
+      .btn-ghost { color: var(--hero-ink); border: 1px solid var(--hero-line); }
+      .btn-ghost:hover { border-color: var(--signal); color: var(--signal); }
+      .hero-meta {
+        display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 30px;
+        font-family: "JetBrains Mono", monospace; font-size: 0.85rem; color: var(--hero-ink-2);
+      }
+      .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+      .hero-meta svg { flex: none; }
+      .scope { position: relative; margin-top: 48px; border-top: 1px solid var(--hero-line); }
+      .scope canvas { display: block; width: 100%; height: 92px; }
+      .scope-label {
+        position: absolute; top: 10px; right: 22px;
+        font-family: "JetBrains Mono", monospace; font-size: 0.7rem; letter-spacing: 0.14em;
+        color: rgba(169, 200, 189, 0.65); text-transform: uppercase;
+      }
+
+      /* ---------- Sections ---------- */
+      section { padding: 72px 0 8px; scroll-margin-top: 76px; }
+      .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 30px; }
+      .sec-index { font-family: "JetBrains Mono", monospace; font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+      .sec-head h2 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); font-weight: 700; letter-spacing: -0.02em; }
+      .sec-rule { flex: 1; height: 1px; background: var(--line); align-self: center; min-width: 30px; }
+
+      .about-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 34px; align-items: start; }
+      @media (max-width: 780px) { .about-grid { grid-template-columns: 1fr; } }
+      .about-text { font-size: 1.08rem; color: var(--ink-2); }
+      .about-text strong { color: var(--ink); }
+      .fact-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .fact-card h3 { font-size: 0.95rem; margin-bottom: 14px; }
+      .fact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .fact-list li { display: flex; justify-content: space-between; gap: 16px; font-size: 0.95rem; }
+      .fact-list .k { color: var(--ink-3); font-family: "JetBrains Mono", monospace; font-size: 0.8rem; padding-top: 3px; white-space: nowrap; }
+      .fact-list .v { font-weight: 600; text-align: right; }
+
+      /* ---------- Skills ---------- */
+      .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 780px) { .skills-grid { grid-template-columns: 1fr; } }
+      .skill-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 24px; box-shadow: var(--shadow);
+      }
+      .skill-card h3 { font-size: 1.05rem; display: flex; align-items: center; gap: 11px; margin-bottom: 16px; }
+      .skill-ico {
+        width: 38px; height: 38px; border-radius: 11px; flex: none;
+        display: grid; place-items: center;
+        background: var(--accent-soft); color: var(--accent-strong);
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+      .chips li {
+        font-size: 0.88rem; font-weight: 600; color: var(--ink-2);
+        background: var(--surface-2); border: 1px solid var(--line);
+        padding: 6px 13px; border-radius: 999px;
+      }
+
+      /* ---------- Projects ---------- */
+      .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 780px) { .projects-grid { grid-template-columns: 1fr; } }
+      .project {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px; box-shadow: var(--shadow);
+        display: flex; flex-direction: column; gap: 12px;
+        transition: transform 0.18s ease, border-color 0.18s ease;
+      }
+      .project:hover { transform: translateY(-3px); border-color: var(--accent); }
+      .project-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .project-num { font-family: "JetBrains Mono", monospace; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+      .project-tag {
+        font-family: "JetBrains Mono", monospace; font-size: 0.72rem; letter-spacing: 0.03em;
+        color: var(--amber); background: var(--amber-soft);
+        padding: 4px 10px; border-radius: 999px; text-align: right;
+      }
+      .project h3 { font-size: 1.22rem; letter-spacing: -0.01em; }
+      .project p { color: var(--ink-2); font-size: 0.99rem; }
+      .project .chips { margin-top: auto; padding-top: 6px; }
+      .project .chips li { font-family: "JetBrains Mono", monospace; font-size: 0.76rem; font-weight: 500; padding: 5px 11px; }
+
+      /* ---------- Timeline ---------- */
+      .timeline { position: relative; margin-left: 8px; padding-left: 30px; }
+      .timeline::before {
+        content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px;
+        background: linear-gradient(var(--accent), var(--line));
+        border-radius: 2px;
+      }
+      .t-item { position: relative; padding: 0 0 30px; }
+      .t-item:last-child { padding-bottom: 6px; }
+      .t-item::before {
+        content: ""; position: absolute; left: -37px; top: 7px;
+        width: 12px; height: 12px; border-radius: 50%;
+        background: var(--bg); border: 3px solid var(--accent);
+      }
+      .t-when { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; font-weight: 600; color: var(--accent); letter-spacing: 0.03em; }
+      .t-item h3 { font-size: 1.14rem; margin-top: 5px; }
+      .t-where { color: var(--ink-2); font-weight: 600; margin-top: 2px; }
+      .t-score {
+        display: inline-block; margin-top: 9px;
+        font-family: "JetBrains Mono", monospace; font-size: 0.8rem; font-weight: 600;
+        background: var(--accent-soft); color: var(--accent-strong);
+        padding: 4px 12px; border-radius: 999px;
+      }
+
+      /* ---------- Internships ---------- */
+      .intern-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 780px) { .intern-grid { grid-template-columns: 1fr; } }
+      .intern {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px; box-shadow: var(--shadow);
+      }
+      .intern .t-when { display: block; margin-bottom: 8px; }
+      .intern h3 { font-size: 1.16rem; }
+      .intern .t-where { margin-bottom: 10px; }
+      .intern p { color: var(--ink-2); font-size: 0.99rem; }
+
+      /* ---------- Contact ---------- */
+      .contact { padding-bottom: 84px; }
+      .contact-card {
+        position: relative; overflow: hidden;
+        background: var(--hero-bg); color: var(--hero-ink);
+        border-radius: 26px; padding: clamp(34px, 6vw, 58px);
+      }
+      .contact-card .hero-traces { opacity: 0.4; }
+      .contact-inner { position: relative; }
+      .contact-card h2 { font-size: clamp(1.9rem, 5vw, 2.7rem); font-weight: 800; letter-spacing: -0.02em; max-width: 18ch; }
+      .contact-card h2 .thin { color: var(--signal); }
+      .contact-card p { color: var(--hero-ink-2); margin-top: 14px; max-width: 52ch; }
+      .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+      .contact-rows { display: grid; gap: 0; margin-top: 36px; border-top: 1px solid var(--hero-line); }
+      .contact-rows a, .contact-rows .row {
+        display: flex; align-items: center; gap: 14px;
+        padding: 16px 2px; border-bottom: 1px solid var(--hero-line);
+        color: var(--hero-ink); text-decoration: none; font-weight: 600; min-height: 52px;
+        word-break: break-all;
+      }
+      .contact-rows a:hover { color: var(--signal); }
+      .contact-rows .k {
+        font-family: "JetBrains Mono", monospace; font-size: 0.74rem; letter-spacing: 0.12em;
+        text-transform: uppercase; color: var(--hero-ink-2); width: 92px; flex: none;
+      }
+      footer { border-top: 1px solid var(--line); padding: 26px 0 34px; }
+      .footer-inner {
+        display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between;
+        color: var(--ink-3); font-size: 0.9rem;
+      }
+      .footer-inner a { color: var(--ink-2); font-weight: 600; text-decoration: none; padding: 6px 0; }
+      .footer-inner a:hover { color: var(--accent-strong); }
+
+      /* Reveal is progressive enhancement only: content is visible by
+         default, and animates in where scroll-driven animations exist. */
+      @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+          .reveal {
+            animation: rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 45%;
+          }
+          @keyframes rise {
+            from { transform: translateY(20px); }
+            to { transform: none; }
+          }
+        }
+      }
+      @media print { .nav, .progress { display: none; } }
+
+      /* ---------- Advanced dark-tech layer ---------- */
+      body {
+        background:
+          radial-gradient(900px 520px at 85% -5%, rgba(47, 214, 168, 0.10), transparent 60%),
+          radial-gradient(760px 480px at -10% 32%, rgba(56, 214, 232, 0.07), transparent 60%),
+          radial-gradient(820px 520px at 110% 78%, rgba(47, 214, 168, 0.07), transparent 60%),
+          var(--bg);
+        background-attachment: fixed;
+      }
+      ::selection { background: rgba(47, 214, 168, 0.35); color: #fff; }
+      .progress {
+        position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 100;
+        background: linear-gradient(90deg, var(--signal), var(--cyan));
+        box-shadow: 0 0 12px rgba(47, 214, 168, 0.7);
+      }
+      .nav { background: rgba(6, 13, 11, 0.72); }
+      .nav-cta { color: #06231b; background: linear-gradient(120deg, var(--signal), var(--cyan)); box-shadow: 0 8px 24px -8px rgba(47, 214, 168, 0.65); }
+      .nav-cta:hover { background: linear-gradient(120deg, #5fe3c0, #6fe6f2); }
+      .hero { background: radial-gradient(1000px 560px at 78% 8%, rgba(47, 214, 168, 0.14), transparent 62%), radial-gradient(700px 420px at 8% 90%, rgba(56, 214, 232, 0.09), transparent 60%), var(--hero-bg); }
+      .hero h1 .thin, .contact-card h2 .thin {
+        background: linear-gradient(100deg, var(--signal), var(--cyan));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .hero-status { background: rgba(47, 214, 168, 0.07); backdrop-filter: blur(8px); }
+      .typing-line {
+        margin-top: 22px; font-family: "JetBrains Mono", monospace; font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+        color: var(--hero-ink-2); min-height: 1.6em;
+      }
+      .typing-line .prompt { color: var(--signal); }
+      .typing-line .typed { color: var(--hero-ink); font-weight: 600; }
+      .caret { display: inline-block; width: 9px; height: 1.05em; margin-left: 3px; vertical-align: -0.16em; background: var(--signal); animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      .btn-solid { background: linear-gradient(120deg, var(--signal), var(--cyan)); box-shadow: 0 14px 32px -12px rgba(47, 214, 168, 0.75); }
+      .btn-solid:hover { background: linear-gradient(120deg, #5fe3c0, #6fe6f2); transform: translateY(-2px); }
+      .btn-ghost { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(8px); }
+      .btn-ghost:hover { transform: translateY(-2px); }
+      .fact-card, .skill-card, .project, .intern {
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      }
+      .skill-card, .intern, .fact-card { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+      .skill-card:hover, .intern:hover, .fact-card:hover {
+        transform: translateY(-4px); border-color: rgba(47, 214, 168, 0.45);
+        box-shadow: 0 28px 52px -22px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(47, 214, 168, 0.12), 0 12px 36px -18px rgba(47, 214, 168, 0.45);
+      }
+      .skill-ico { box-shadow: inset 0 0 0 1px rgba(47, 214, 168, 0.25); }
+      .chips li { transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease; }
+      .chips li:hover { border-color: rgba(47, 214, 168, 0.55); color: var(--accent-strong); background: var(--accent-soft); }
+      .project { position: relative; overflow: hidden; }
+      .project::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+        background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(47, 214, 168, 0.14), transparent 65%);
+        transition: opacity 0.25s ease;
+      }
+      .project:hover::before { opacity: 1; }
+      .project:hover {
+        border-color: rgba(47, 214, 168, 0.5);
+        box-shadow: 0 30px 56px -24px rgba(0, 0, 0, 0.85), 0 14px 40px -20px rgba(47, 214, 168, 0.5);
+      }
+      .project > * { position: relative; }
+      .sec-head h2 { letter-spacing: -0.02em; }
+      .sec-index { text-shadow: 0 0 14px rgba(47, 214, 168, 0.6); }
+      .t-item::before { box-shadow: 0 0 0 5px rgba(47, 214, 168, 0.12), 0 0 14px rgba(47, 214, 168, 0.55); }
+      .contact-card { border: 1px solid rgba(47, 214, 168, 0.25); box-shadow: 0 40px 80px -32px rgba(0, 0, 0, 0.9), 0 0 60px -30px rgba(47, 214, 168, 0.55); }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 44px; }
+      @media (max-width: 720px) { .stats { grid-template-columns: 1fr 1fr; } }
+      .stat {
+        border: 1px solid var(--hero-line); border-radius: 16px; padding: 18px 20px;
+        background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px);
+      }
+      .stat .num { font-family: "Sora", sans-serif; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; color: var(--hero-ink); }
+      .stat .num .unit { color: var(--signal); font-size: 1.15rem; }
+      .stat .lbl { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hero-ink-2); margin-top: 3px; }
+    
+      /* Featured project + report/video */
+      .project.featured{grid-column:1/-1;padding:0;overflow:hidden}
+      .featured-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:0}
+      @media(max-width:860px){.featured-grid{grid-template-columns:1fr}}
+      .featured-main{padding:30px;display:flex;flex-direction:column;gap:14px}
+      .featured-media{padding:30px;background:rgba(255,255,255,.025);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+      @media(max-width:860px){.featured-media{border-left:0;border-top:1px solid var(--line)}}
+      .featured-badge{align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#06231b;background:linear-gradient(120deg,var(--signal),var(--cyan));padding:6px 12px;border-radius:999px}
+      .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+      @media(max-width:520px){.spec-grid{grid-template-columns:1fr}}
+      .spec{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:var(--surface-2)}
+      .spec .k{font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+      .spec .v{font-weight:700;margin-top:3px;font-size:.96rem}
+      .media-box{border:1px dashed rgba(47,214,168,.35);border-radius:16px;min-height:210px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink-2);background:rgba(47,214,168,.04)}
+      .media-box strong{color:var(--ink);display:block;font-size:1.05rem;margin-bottom:6px}
+      .project-video{width:100%;border-radius:16px;border:1px solid var(--line);background:#000;display:none}
+      .project-video.show{display:block}
+      .report-frame{width:100%;height:340px;border:1px solid var(--line);border-radius:16px;background:#fff;display:none}
+      .report-frame.show{display:block}
+      .proj-actions{display:flex;flex-wrap:wrap;gap:10px}
+      .proj-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface-2);cursor:pointer}
+      .proj-btn.primary{background:linear-gradient(120deg,var(--signal),var(--cyan));color:#06231b;border:0}
+      .proj-btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+      .upload-note{font-size:.86rem;color:var(--ink-3);line-height:1.55}
+      .preview-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      @media(max-width:520px){.preview-row{grid-template-columns:1fr}}
+      .preview-label{font-size:.86rem;font-weight:700;color:var(--ink-2)}
+      .preview-label input{display:block;width:100%;margin-top:7px;font-size:.82rem;color:var(--ink-2)}
+      .local-note{display:none;font-size:.84rem;color:var(--amber);background:var(--amber-soft);border:1px solid rgba(232,180,90,.3);padding:9px 12px;border-radius:10px}
+      .local-note.show{display:block}
+</style>
+  </head>
+  <body>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <nav class="nav" aria-label="Portfolio sections">
+      <div class="wrap nav-inner">
+        <a class="nav-name" href="#top"><span class="nav-dot" aria-hidden="true"></span>Chinmoy Deka</a>
+        <button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="nav-links" id="navLinks">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#experience">Experience</a>
+        </div>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <svg class="hero-traces" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#2fd6a8" stroke-opacity="0.16" stroke-width="1.5">
+          <path d="M-20 90 H320 L380 150 H720" />
+          <path d="M-20 470 H240 L310 400 H560 L620 460 H900" />
+          <path d="M1220 120 H920 L860 180 H640" />
+          <path d="M1220 430 H980 L910 360 H760" />
+          <path d="M120 -20 V140 L180 200 V340" />
+          <path d="M1080 -20 V110 L1020 170 V300" />
+        </g>
+        <g fill="#2fd6a8" fill-opacity="0.35">
+          <circle cx="720" cy="150" r="4" /><circle cx="900" cy="460" r="4" />
+          <circle cx="640" cy="180" r="4" /><circle cx="760" cy="360" r="4" />
+          <circle cx="180" cy="340" r="4" /><circle cx="1020" cy="300" r="4" />
+        </g>
+      </svg>
+      <div class="wrap hero-inner">
+        <span class="hero-status"><span class="pulse" aria-hidden="true"></span>B.Tech ECE · Tezpur University · Class of 2027</span>
+        <h1>Chinmoy <span class="thin">Deka</span></h1>
+        <p class="hero-role">Electronics &amp; Communication Engineering Student <span class="sep">|</span> Embedded Systems <span class="sep">|</span> IoT <span class="sep">|</span> Arduino <span class="sep">|</span> C++</p>
+        <p class="hero-lede">I build sensor-based systems that measure, monitor and respond in the real world — from encoder-driven digital measurement and IoT agriculture monitoring to vehicle-to-vehicle radio communication.</p>
+        <p class="typing-line" aria-hidden="true"><span class="prompt">&gt;</span> currently building with <span class="typed" id="typed">Embedded Systems</span><span class="caret"></span></p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="mailto:dchinmoy991@gmail.com">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            Email me
+          </a>
+          <a class="btn btn-ghost" href="#projects">
+            View projects
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Assam, India
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +91 9365340571
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            dchinmoy991@gmail.com
+          </span>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="num"><span data-count="7">7</span></div><div class="lbl">Projects built</div></div>
+          <div class="stat"><div class="num"><span data-count="2">2</span></div><div class="lbl">Internships</div></div>
+          <div class="stat"><div class="num">7.0<span class="unit"> CGPA</span></div><div class="lbl">B.Tech ECE</div></div>
+          <div class="stat"><div class="num">2027</div><div class="lbl">Graduating</div></div>
+        </div>
+      </div>
+      <div class="scope" aria-hidden="true">
+        <span class="scope-label">Signal · Live</span>
+        <canvas id="scopeCanvas"></canvas>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- About -->
+      <section id="about">
+        <div class="sec-head reveal"><span class="sec-index">01</span><h2>About</h2><span class="sec-rule"></span></div>
+        <div class="about-grid">
+          <p class="about-text reveal">
+            Electronics and Communication Engineering student with hands-on experience in
+            <strong>sensor interfacing</strong>, <strong>IoT monitoring and control</strong>,
+            <strong>digital measurement</strong>, embedded systems, Arduino-based prototyping,
+            rotary encoders, OLED displays, radio communication, circuit design, testing, and
+            troubleshooting. Proficient in <strong>C++</strong> and <strong>Arduino Programming</strong>,
+            with project experience in digital measurement, agriculture monitoring, vehicle
+            connectivity, robotics, power supplies, fire alarms, and sensor-based automation.
+          </p>
+          <div class="fact-card reveal">
+            <h3>At a glance</h3>
+            <ul class="fact-list">
+              <li><span class="k">STUDYING</span><span class="v">B.Tech ECE, Tezpur University</span></li>
+              <li><span class="k">FOCUS</span><span class="v">Embedded Systems &amp; IoT</span></li>
+              <li><span class="k">PROJECTS</span><span class="v">7 builds</span></li>
+              <li><span class="k">INTERNSHIPS</span><span class="v">2 industry stints</span></li>
+              <li><span class="k">BASED IN</span><span class="v">Assam, India</span></li>
+              <li><span class="k">LANGUAGES</span><span class="v">Assamese (Native), English, Hindi</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills">
+        <div class="sec-head reveal"><span class="sec-index">02</span><h2>Technical Skills</h2><span class="sec-rule"></span></div>
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <h3><span class="skill-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>Programming &amp; Software</h3>
+            <ul class="chips">
+              <li>C++</li><li>Arduino Programming</li><li>Arduino IDE</li><li>MS Office</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3><span class="skill-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></span>Embedded Systems &amp; IoT</h3>
+            <ul class="chips">
+              <li>Microcontrollers</li><li>Arduino</li><li>Sensor Interfacing</li>
+              <li>IoT Monitoring Systems</li><li>OLED Display Interfacing</li>
+              <li>Rotary Encoders</li><li>Real-Time Data Monitoring</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3><span class="skill-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1a10 10 0 0 1 0-14.2M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M19.1 4.9a10 10 0 0 1 0 14.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></span>Electronics &amp; Communication</h3>
+            <ul class="chips">
+              <li>Analog Electronics</li><li>Digital Electronics</li><li>Circuit Design</li>
+              <li>Circuit Prototyping</li><li>Power Supply Design</li><li>Radio Communication</li>
+              <li>Wireless Communication</li><li>Telecommunication Systems</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3><span class="skill-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span>Hardware &amp; Laboratory</h3>
+            <ul class="chips">
+              <li>Electronic Equipment Handling</li><li>Testing</li>
+              <li>Troubleshooting</li><li>Breadboarding</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects">
+        <div class="sec-head reveal"><span class="sec-index">03</span><h2>Projects</h2><span class="sec-rule"></span></div>
+        <div class="projects-grid">
+          <article class="project featured reveal">
+            <div class="featured-grid">
+              <div class="featured-main">
+                <div class="project-top"><span class="project-num">P.01</span><span class="project-tag">Project Stage I · Group 12</span></div>
+                <span class="featured-badge">Featured · Latest Project</span>
+                <h3>Precision Conductivity Measurement System</h3>
+                <p>An ESP32-based system for precision measurement of liquid conductivity, using a CD-10 conductivity sensor, ADS1115 ADC and DS18B20 temperature sensor.</p>
+                <p>Project Stage I, Group 12, Tezpur University. Evaluation completed on 14 December 2026.</p>
+                <div class="spec-grid">
+                  <div class="spec"><div class="k">Cell constant</div><div class="v">K = 0.974/cm</div></div>
+                  <div class="spec"><div class="k">Best-accuracy window</div><div class="v">150 µS/cm to 25 mS/cm</div></div>
+                  <div class="spec"><div class="k">Validation reached</div><div class="v">59.1 mS/cm</div></div>
+                  <div class="spec"><div class="k">Core hardware</div><div class="v">ESP32 · CD-10 · ADS1115 · DS18B20</div></div>
+                </div>
+                <ul class="chips"><li>ESP32</li><li>CD-10</li><li>ADS1115</li><li>DS18B20</li><li>Embedded Systems</li><li>Sensor Interfacing</li></ul>
+              </div>
+              <div class="featured-media">
+                <div class="media-box" id="videoPlaceholder"><div><strong>Working video coming soon</strong>Upload the working video on GitHub and it will play here.</div></div>
+                <video class="project-video" id="projectVideo" controls preload="metadata" playsinline></video>
+                <iframe class="report-frame" id="reportFrame" title="Precision Conductivity Measurement System report preview"></iframe>
+                <p class="local-note" id="localNote">Local preview only — use Upload to publish it on GitHub.</p>
+                <div class="proj-actions">
+                  <a class="proj-btn primary" id="viewReportBtn" href="projects/precision-conductivity/report.pdf" target="_blank" rel="noopener" aria-disabled="true">Report coming soon</a>
+                  <a class="proj-btn primary" id="watchVideoBtn" href="projects/precision-conductivity/working-video.mp4" target="_blank" rel="noopener" aria-disabled="true">Working video coming soon</a>
+                  <a class="proj-btn" href="https://github.com/Chinmoyhub/Chinmoyhub.github.io/upload/main/projects/precision-conductivity" target="_blank" rel="noopener">Upload Report</a>
+                  <a class="proj-btn" href="https://github.com/Chinmoyhub/Chinmoyhub.github.io/upload/main/projects/precision-conductivity" target="_blank" rel="noopener">Upload Working Video</a>
+                </div>
+                <p class="upload-note">Owner upload: add the file on GitHub with the exact name report.pdf or working-video.mp4, then it appears here.</p>
+                <div class="preview-row">
+                  <label class="preview-label">Preview report locally<input type="file" id="reportPreviewInput" accept=".pdf,application/pdf"></label>
+                  <label class="preview-label">Preview video locally<input type="file" id="videoPreviewInput" accept="video/*"></label>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span class="project-num">P.02</span><span class="project-tag">Tezpur University Mini Project</span></div>
+            <h3>Digital Measuring Tape</h3>
+            <p>Designed a digital measuring device using Arduino, a rotary encoder, and an OLED display. Programmed encoder-based distance measurement in C++ with real-time measurement output on the OLED display.</p>
+            <ul class="chips"><li>Arduino</li><li>C++</li><li>Rotary Encoder</li><li>OLED Display</li></ul>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span class="project-num">P.03</span><span class="project-tag">Diploma Final-Semester Team Project</span></div>
+            <h3>Intelligent Vehicle Connectivity System</h3>
+            <p>Developed a vehicle-to-vehicle radio communication system to support seamless traffic management. Contributed to system design, communication-module integration, and testing as part of a project team.</p>
+            <ul class="chips"><li>Radio Communication</li><li>System Design</li><li>Testing</li></ul>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span class="project-num">P.04</span><span class="project-tag">IoT</span></div>
+            <h3>IoT-Based Agriculture Monitoring System</h3>
+            <p>Built an IoT system for remote monitoring of soil and environmental parameters, with water-level monitoring and control to support automated irrigation.</p>
+            <ul class="chips"><li>IoT Monitoring</li><li>Sensors</li><li>Automated Irrigation</li></ul>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span class="project-num">P.05</span><span class="project-tag">Robotics</span></div>
+            <h3>Collision-Sensing Car</h3>
+            <p>Built a sensor-based robotic car that moves forward and stops when a collision is detected.</p>
+            <ul class="chips"><li>Sensors</li><li>Robotics</li><li>Automation</li></ul>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span class="project-num">P.06</span><span class="project-tag">Power Electronics</span></div>
+            <h3>Variable Power Supply (1.5V–12V)</h3>
+            <p>Designed and assembled an adjustable DC power supply with an output range of 1.5V to 12V.</p>
+            <ul class="chips"><li>Power Supply Design</li><li>Circuit Assembly</li></ul>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span class="project-num">P.07</span><span class="project-tag">Sensor Automation</span></div>
+            <h3>Fire Alarm System &amp; Light-Sensing Street Light</h3>
+            <p>Built a sensor-based fire alarm system that triggers a buzzer on fire detection, and an automatic street light that switches ON at sunset using a light sensor.</p>
+            <ul class="chips"><li>Fire Detection</li><li>Light Sensor</li><li>Buzzer Alert</li></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section id="education">
+        <div class="sec-head reveal"><span class="sec-index">04</span><h2>Education</h2><span class="sec-rule"></span></div>
+        <div class="timeline">
+          <div class="t-item reveal">
+            <span class="t-when">Aug 2024 – 2027 (Expected)</span>
+            <h3>B.Tech, Electronics and Communication Engineering</h3>
+            <p class="t-where">Tezpur University</p>
+            <span class="t-score">CGPA 7.0</span>
+          </div>
+          <div class="t-item reveal">
+            <span class="t-when">Nov 2021 – 2024</span>
+            <h3>Diploma, Electronics and Telecommunication Engineering</h3>
+            <p class="t-where">Assam Engineering Institute</p>
+            <span class="t-score">CGPA 7.2</span>
+          </div>
+          <div class="t-item reveal">
+            <span class="t-when">2021</span>
+            <h3>Higher Secondary (Class 12), Science</h3>
+            <p class="t-where">Assam Higher Secondary Education Council (AHSEC)</p>
+            <span class="t-score">81.8%</span>
+          </div>
+          <div class="t-item reveal">
+            <span class="t-when">2019</span>
+            <h3>Secondary (Class 10), HSLC</h3>
+            <p class="t-where">Board of Secondary Education, Assam (SEBA)</p>
+            <span class="t-score">69%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience">
+        <div class="sec-head reveal"><span class="sec-index">05</span><h2>Internship Experience</h2><span class="sec-rule"></span></div>
+        <div class="intern-grid">
+          <article class="intern reveal">
+            <span class="t-when">15 days</span>
+            <h3>Electronics Intern</h3>
+            <p class="t-where">OLATUS Electronics Pvt. Ltd.</p>
+            <p>Gained practical exposure to electronic components, equipment handling, and circuit work in an industry setting.</p>
+          </article>
+          <article class="intern reveal">
+            <span class="t-when">15 days</span>
+            <h3>Intern</h3>
+            <p class="t-where">New Systematix</p>
+            <p>Gained hands-on industry exposure and applied technical knowledge in a professional environment.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="contact">
+        <div class="contact-card reveal">
+          <svg class="hero-traces" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="none" stroke="#2fd6a8" stroke-opacity="0.16" stroke-width="1.5">
+              <path d="M-20 80 H300 L360 140 H680" />
+              <path d="M1220 400 H940 L870 330 H620" />
+              <path d="M1120 -20 V120 L1060 180 V300" />
+            </g>
+            <g fill="#2fd6a8" fill-opacity="0.35">
+              <circle cx="680" cy="140" r="4" /><circle cx="620" cy="330" r="4" /><circle cx="1060" cy="300" r="4" />
+            </g>
+          </svg>
+          <div class="contact-inner">
+            <h2>Let&rsquo;s build something that <span class="thin">works in the real world.</span></h2>
+            <p>Open to internships, project collaborations, and opportunities in embedded systems, IoT, and electronics. The fastest way to reach me is email.</p>
+            <div class="contact-actions">
+              <a class="btn btn-solid" href="mailto:dchinmoy991@gmail.com">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                dchinmoy991@gmail.com
+              </a>
+              <a class="btn btn-ghost" href="tel:+919365340571">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +91 9365340571
+              </a>
+            </div>
+            <div class="contact-rows">
+              <a href="mailto:dchinmoy991@gmail.com"><span class="k">Email</span>dchinmoy991@gmail.com</a>
+              <a href="tel:+919365340571"><span class="k">Phone</span>+91 9365340571</a>
+              <div class="row"><span class="k">Location</span>Assam, India</div>
+              <div class="row"><span class="k">Languages</span>Assamese (Native) · English · Hindi</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© <span id="year">2026</span> Chinmoy Deka · Electronics &amp; Communication Engineering</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        document.getElementById('year').textContent = new Date().getFullYear();
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* Mobile menu */
+        var burger = document.getElementById('navBurger');
+        var navLinks = document.getElementById('navLinks');
+        if (burger && navLinks) {
+          burger.addEventListener('click', function () {
+            var open = navLinks.classList.toggle('open');
+            burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          });
+          navLinks.querySelectorAll('a').forEach(function (a) {
+            a.addEventListener('click', function () {
+              navLinks.classList.remove('open');
+              burger.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        /* Scroll reveal, with fallbacks so content can never stay hidden */
+        var revealEls = document.querySelectorAll('.reveal');
+        function revealAll() { revealEls.forEach(function (el) { el.classList.add('in'); }); }
+        if ('IntersectionObserver' in window && !reduced) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            });
+          }, { threshold: 0.08, rootMargin: '0px 0px 12% 0px' });
+          revealEls.forEach(function (el) { io.observe(el); });
+          /* Anything already in (or above) the viewport shows immediately */
+          requestAnimationFrame(function () {
+            revealEls.forEach(function (el) {
+              if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in');
+            });
+          });
+          /* Safety net: never leave content transparent */
+          setTimeout(revealAll, 3000);
+        } else {
+          revealAll();
+        }
+
+        /* Active nav link */
+        var links = {};
+        document.querySelectorAll('.nav-links a').forEach(function (a) {
+          links[a.getAttribute('href').slice(1)] = a;
+        });
+        if ('IntersectionObserver' in window) {
+          var navIo = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting && links[e.target.id]) {
+                Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
+                links[e.target.id].classList.add('active');
+              }
+            });
+          }, { rootMargin: '-35% 0px -55% 0px' });
+          ['about', 'skills', 'projects', 'education', 'experience'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) navIo.observe(el);
+          });
+        }
+
+        /* Scroll progress */
+        var progress = document.getElementById('progress');
+        function onScroll() {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        /* Typing rotator (roles from the CV headline) */
+        var typed = document.getElementById('typed');
+        if (typed && !reduced) {
+          var words = ['Embedded Systems', 'IoT Monitoring', 'Arduino Prototyping', 'C++', 'Sensor Interfacing', 'Radio Communication'];
+          var wi = 0, ci = words[0].length, deleting = true;
+          (function tick() {
+            var word = words[wi];
+            if (deleting) {
+              ci -= 1;
+              typed.textContent = word.slice(0, ci);
+              if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; setTimeout(tick, 320); return; }
+              setTimeout(tick, 34);
+            } else {
+              ci += 1;
+              typed.textContent = words[wi].slice(0, ci);
+              if (ci === words[wi].length) { deleting = true; setTimeout(tick, 1900); return; }
+              setTimeout(tick, 62);
+            }
+          })();
+        }
+
+        /* Project card spotlight follows the pointer */
+        document.querySelectorAll('.project').forEach(function (card) {
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+            card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+          });
+        });
+
+        /* Count-up stats */
+        if (!reduced && 'IntersectionObserver' in window) {
+          var statIo = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              statIo.unobserve(e.target);
+              var target = parseInt(e.target.getAttribute('data-count'), 10);
+              var start = null;
+              function step(ts) {
+                if (!start) start = ts;
+                var p = Math.min((ts - start) / 900, 1);
+                e.target.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+                if (p < 1) requestAnimationFrame(step);
+              }
+              requestAnimationFrame(step);
+            });
+          }, { threshold: 0.6 });
+          document.querySelectorAll('[data-count]').forEach(function (el) { statIo.observe(el); });
+        }
+
+        /* Oscilloscope signal in the hero */
+        var canvas = document.getElementById('scopeCanvas');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        var W = 0, H = 0, t = 0, raf = null;
+        function resize() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = canvas.clientWidth; H = canvas.clientHeight;
+          canvas.width = W * dpr; canvas.height = H * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function draw() {
+          ctx.clearRect(0, 0, W, H);
+          /* graticule */
+          ctx.strokeStyle = 'rgba(148,210,190,0.10)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (var gx = 0; gx <= W; gx += 56) { ctx.moveTo(gx + 0.5, 0); ctx.lineTo(gx + 0.5, H); }
+          for (var gy = 0; gy <= H; gy += 28) { ctx.moveTo(0, gy + 0.5); ctx.lineTo(W, gy + 0.5); }
+          ctx.stroke();
+          /* waveform: sine + harmonic, amplitude breathing */
+          var mid = H / 2;
+          var amp = H * 0.30 * (0.82 + 0.18 * Math.sin(t * 0.011));
+          ctx.beginPath();
+          for (var x = 0; x <= W; x += 2) {
+            var p = x / W;
+            var y = mid
+              - Math.sin(p * Math.PI * 6 + t * 0.045) * amp
+              - Math.sin(p * Math.PI * 18 + t * 0.09) * amp * 0.16;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = '#2fd6a8';
+          ctx.lineWidth = 2;
+          ctx.shadowColor = 'rgba(47,214,168,0.55)';
+          ctx.shadowBlur = 8;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+          t += 1;
+          if (!reduced) raf = requestAnimationFrame(draw);
+        }
+        resize();
+        draw();
+        window.addEventListener('resize', function () { resize(); if (reduced) draw(); });
+        document.addEventListener('visibilitychange', function () {
+          if (reduced) return;
+          if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
+          else if (!raf) raf = requestAnimationFrame(draw);
+        });
+
+        /* Featured project: report / working video availability + local preview */
+        (function(){
+          var reportPath='projects/precision-conductivity/report.pdf';
+          var videoPath='projects/precision-conductivity/working-video.mp4';
+          var viewBtn=document.getElementById('viewReportBtn');
+          var watchBtn=document.getElementById('watchVideoBtn');
+          var video=document.getElementById('projectVideo');
+          var placeholder=document.getElementById('videoPlaceholder');
+          var frame=document.getElementById('reportFrame');
+          var localNote=document.getElementById('localNote');
+          function exists(path){return fetch(path,{method:'HEAD'}).then(function(r){return r.ok;}).catch(function(){return false;});}
+          exists(reportPath).then(function(ok){ if(ok&&viewBtn){viewBtn.textContent='View Report';viewBtn.removeAttribute('aria-disabled');} });
+          exists(videoPath).then(function(ok){
+            if(ok&&watchBtn&&video){
+              watchBtn.textContent='Watch Working Video';watchBtn.removeAttribute('aria-disabled');
+              video.src=videoPath;video.classList.add('show');
+              if(placeholder)placeholder.style.display='none';
+            }
+          });
+          var reportInput=document.getElementById('reportPreviewInput');
+          if(reportInput)reportInput.addEventListener('change',function(){
+            var f=reportInput.files&&reportInput.files[0]; if(!f)return;
+            frame.src=URL.createObjectURL(f);frame.classList.add('show');
+            if(localNote)localNote.classList.add('show');
+          });
+          var videoInput=document.getElementById('videoPreviewInput');
+          if(videoInput)videoInput.addEventListener('change',function(){
+            var f=videoInput.files&&videoInput.files[0]; if(!f)return;
+            video.src=URL.createObjectURL(f);video.classList.add('show');
+            if(placeholder)placeholder.style.display='none';
+            if(localNote)localNote.classList.add('show');
+          });
+        })();
+      })();
+    </script>
+  </body>
+</html>
