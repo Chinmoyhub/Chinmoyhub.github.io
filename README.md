@@ -10,7 +10,11 @@ Live site: https://chinmoyhub.github.io/
 ESP32-based precision measurement of liquid conductivity using a CD-10 sensor, ADS1115 ADC and DS18B20 temperature sensor.
 
 - Project report: `projects/precision-conductivity/report.pdf`
-- Working video: `projects/precision-conductivity/working-video.mp4` (add the file with exactly this name and it appears on the website automatically)
+- Working video: `projects/precision-conductivity/working-video.mp4`
+
+## CV
+
+- CV (PDF): `cv/Chinmoy-Deka-CV.pdf` — also available from the Download CV button on the website.
 
 ## Contact
 
